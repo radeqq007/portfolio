@@ -1,13 +1,13 @@
 {
   "name": "portfolio",
-  "private": true,
   "version": "0.1.0",
+  "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.33.0",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "format": "oxfmt",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -24,8 +24,10 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.3.0",
+    "oxfmt": "^0.81.0",
     "oxlint": "^1.93.0",
     "typescript": "~7.0.2",
     "vite": "^8.3.8"
-  }
+  },
+  "packageManager": "pnpm@10.33.0"
 }
