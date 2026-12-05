@@ -23,10 +23,9 @@ export const projects: ProjectCardProps[] = [
   },
   {
     title: "Duvet",
-    content: "Duvet is a fast, keyboard-driven file explorer that lives entirely in your terminal. If you use Vim, you already know how to navigate it. Browse directories, preview files with syntax highlighting, manage bookmarks, run shell commands, and see git status — all without leaving the terminal.",
+    content:
+      "Duvet is a fast, keyboard-driven file explorer that lives entirely in your terminal. If you use Vim, you already know how to navigate it. Browse directories, preview files with syntax highlighting, manage bookmarks, run shell commands, and see git status — all without leaving the terminal.",
     badges: [{ text: "Source code", href: "https://github.com/radeqq007/duvet" }],
     imgSrc: duvet,
-  }
+  },
 ];
-
-

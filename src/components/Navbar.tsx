@@ -1,15 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import xLogo from '@/assets/x.svg';
-import githubLogo from '@/assets/github.svg';
-import instagramLogo from '@/assets/instagram.svg';
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import xLogo from "@/assets/x.svg";
+import githubLogo from "@/assets/github.svg";
+import instagramLogo from "@/assets/instagram.svg";
 
 const links = [
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Contact', href: '#contact' },
+  { label: "About", href: "#about" },
+  { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "Contact", href: "#contact" },
 ];
 
 const Navbar = () => {
@@ -19,58 +19,62 @@ const Navbar = () => {
 
   useGSAP(
     () => {
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const s = reduceMotion ? 0.02 : 1; // squash every duration if the user prefers less motion
 
       const q = gsap.utils.selector(navRef);
-      const [barTop, barMid, barBottom] = q('[data-bar]');
+      const [barTop, barMid, barBottom] = q("[data-bar]");
 
       gsap.set(barTop, { y: -9 });
       gsap.set(barBottom, { y: 9 });
-      gsap.set(barMid, { transformOrigin: '0% 50%' });
+      gsap.set(barMid, { transformOrigin: "0% 50%" });
 
       const tl = gsap.timeline({
         paused: true,
-        defaults: { overwrite: 'auto' },
+        defaults: { overwrite: "auto" },
         onReverseComplete: () => {
-          gsap.set(q('[data-menu]'), { visibility: 'hidden' });
+          gsap.set(q("[data-menu]"), { visibility: "hidden" });
         },
       });
 
-      tl
-        .to(barTop, { y: 0, rotate: 45, duration: 0.4 * s, ease: 'power3.inOut' }, 0)
-        .to(barMid, { scaleX: 0, duration: 0.2 * s, ease: 'power3.in' }, 0)
-        .to(barBottom, { y: 0, rotate: -45, duration: 0.4 * s, ease: 'power3.inOut' }, 0)
+      tl.to(barTop, { y: 0, rotate: 45, duration: 0.4 * s, ease: "power3.inOut" }, 0)
+        .to(barMid, { scaleX: 0, duration: 0.2 * s, ease: "power3.in" }, 0)
+        .to(barBottom, { y: 0, rotate: -45, duration: 0.4 * s, ease: "power3.inOut" }, 0)
 
-        .set(q('[data-menu]'), { visibility: 'visible' }, 0)
+        .set(q("[data-menu]"), { visibility: "visible" }, 0)
         .fromTo(
-          q('[data-row]'),
-          { clipPath: 'inset(0% 0% 100% 0%)' },
-          { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6 * s, ease: 'power4.inOut', stagger: 0.07 * s },
+          q("[data-row]"),
+          { clipPath: "inset(0% 0% 100% 0%)" },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 0.6 * s,
+            ease: "power4.inOut",
+            stagger: 0.07 * s,
+          },
           0,
         )
         .fromTo(
-          q('[data-line]'),
+          q("[data-line]"),
           { scaleX: 0 },
-          { scaleX: 1, duration: 0.6 * s, ease: 'power3.inOut', stagger: 0.07 * s },
+          { scaleX: 1, duration: 0.6 * s, ease: "power3.inOut", stagger: 0.07 * s },
           0.15 * s,
         )
         .fromTo(
-          q('[data-label]'),
+          q("[data-label]"),
           { yPercent: 120 },
-          { yPercent: 0, duration: 0.6 * s, ease: 'power4.out', stagger: 0.07 * s },
+          { yPercent: 0, duration: 0.6 * s, ease: "power4.out", stagger: 0.07 * s },
           0.2 * s,
         )
         .fromTo(
-          q('[data-index]'),
+          q("[data-index]"),
           { autoAlpha: 0, x: -14 },
-          { autoAlpha: 1, x: 0, duration: 0.4 * s, ease: 'power2.out', stagger: 0.07 * s },
+          { autoAlpha: 1, x: 0, duration: 0.4 * s, ease: "power2.out", stagger: 0.07 * s },
           0.3 * s,
         )
         .fromTo(
-          q('[data-footer]'),
-          { clipPath: 'inset(100% 0% 0% 0%)' },
-          { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.5 * s, ease: 'power4.inOut' },
+          q("[data-footer]"),
+          { clipPath: "inset(100% 0% 0% 0%)" },
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5 * s, ease: "power4.inOut" },
           0.35 * s,
         );
 
@@ -93,9 +97,9 @@ const Navbar = () => {
   useEffect(() => {
     if (!open) return;
     const html = document.documentElement;
-    html.style.overflow = 'hidden';
+    html.style.overflow = "hidden";
     return () => {
-      html.style.overflow = '';
+      html.style.overflow = "";
     };
   }, [open]);
 
@@ -103,25 +107,25 @@ const Navbar = () => {
     if (!open) return;
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === "Escape") setOpen(false);
     };
-    const mq = window.matchMedia('(min-width: 768px)');
+    const mq = window.matchMedia("(min-width: 768px)");
     const onChange = (e: MediaQueryListEvent) => {
       if (e.matches) setOpen(false);
     };
 
-    window.addEventListener('keydown', onKey);
-    mq.addEventListener('change', onChange);
+    window.addEventListener("keydown", onKey);
+    mq.addEventListener("change", onChange);
     return () => {
-      window.removeEventListener('keydown', onKey);
-      mq.removeEventListener('change', onChange);
+      window.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onChange);
     };
   }, [open]);
 
   return (
     <nav
       ref={navRef}
-      data-lenis-prevent={open ? '' : undefined}
+      data-lenis-prevent={open ? "" : undefined}
       className="flex items-center justify-between md:grid md:grid-cols-3 fixed left-0 top-0 right-0 px-2 md:px-8 py-1 bg-greenish z-100"
     >
       <span className="flex items-center gap-3">
@@ -151,7 +155,7 @@ const Navbar = () => {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        aria-label={open ? 'Close menu' : 'Open menu'}
+        aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
         aria-controls="mobile-menu"
         className="md:hidden relative h-10 w-10 cursor-pointer bg-dim-black transition-transform active:translate-x-0.5 active:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blackish"

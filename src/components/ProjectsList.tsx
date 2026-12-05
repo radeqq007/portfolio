@@ -31,15 +31,14 @@ const ProjectsList = () => {
             trigger,
             pin: true,
             scrub: 1,
-            start: () =>
-              trigger.offsetHeight > window.innerHeight ? "top top" : "center center",
+            start: () => (trigger.offsetHeight > window.innerHeight ? "top top" : "center center"),
             end: () => `+=${getDistance()}`,
             invalidateOnRefresh: true,
           },
         });
       });
     },
-    { scope: scrollerRef }
+    { scope: scrollerRef },
   );
 
   return (

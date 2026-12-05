@@ -11,7 +11,7 @@ interface Options {
 
 export const useCursorDrift = (
   ref: RefObject<HTMLElement | null>,
-  { maxMove = 5, maxTilt = 0.02 }: Options = {}
+  { maxMove = 5, maxTilt = 0.02 }: Options = {},
 ) => {
   useGSAP(
     () => {
@@ -58,11 +58,11 @@ export const useCursorDrift = (
             root.removeEventListener("pointermove", onMove);
             root.removeEventListener("pointerleave", onLeave);
           };
-        }
+        },
       );
 
       return () => mm.revert();
     },
-    { scope: ref, dependencies: [maxMove, maxTilt] }
+    { scope: ref, dependencies: [maxMove, maxTilt] },
   );
 };

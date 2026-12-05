@@ -17,7 +17,6 @@ const VerticalName = () => {
           Software Developer
         </text>
 
-
         <text
           x="45"
           y="990"
@@ -41,7 +40,7 @@ const VerticalName = () => {
         </text>
       </svg>
     </div>
-  )
-}
+  );
+};
 
 export default VerticalName;

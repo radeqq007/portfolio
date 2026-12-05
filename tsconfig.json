@@ -1,13 +1,10 @@
 {
-	"files": [],
-	"references": [
-		{ "path": "./tsconfig.app.json" },
-		{ "path": "./tsconfig.node.json" }
-	],
-	"compilerOptions": {
+  "files": [],
+  "references": [{ "path": "./tsconfig.app.json" }, { "path": "./tsconfig.node.json" }],
+  "compilerOptions": {
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
-		"paths": {
-			"@/*": ["src/*"]
-		}
-	}
+    "paths": {
+      "@/*": ["src/*"]
+    }
+  }
 }

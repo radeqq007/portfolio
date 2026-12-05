@@ -1,11 +1,11 @@
-import BackgroundTexture from "./components/BackgroundTexture"
-import Navbar from "./components/Navbar"
-import ProjectsSection from "./components/ProjectsSection"
-import TopSection from "./components/TopSection"
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-import Lenis from 'lenis';
+import BackgroundTexture from "./components/BackgroundTexture";
+import Navbar from "./components/Navbar";
+import ProjectsSection from "./components/ProjectsSection";
+import TopSection from "./components/TopSection";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import Lenis from "lenis";
 import SkillsSection from "./components/SkillsSection";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -17,7 +17,7 @@ function App() {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     });
 
-    lenis.on('scroll', ScrollTrigger.update);
+    lenis.on("scroll", ScrollTrigger.update);
 
     gsap.ticker.add((time) => {
       lenis.raf(time * 1000);
@@ -28,13 +28,13 @@ function App() {
 
   return (
     <>
-      <Navbar/>
+      <Navbar />
       <TopSection />
       <ProjectsSection />
       <SkillsSection />
       <BackgroundTexture />
     </>
-  )
+  );
 }
 
-export default App
+export default App;

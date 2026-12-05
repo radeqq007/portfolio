@@ -13,10 +13,11 @@ const TopSection = () => {
       <VerticalName />
       <About />
 
-      <div
-        className="hidden md:flex absolute top-[90vh] md:gap-2 justify-center items-center"
-      >
-        <a href="#projects" className="peer font-krona bg-blackish text-white pr-8 pl-20 -translate-x-12 py-3 text-lg hover:bg-greenish hover:text-blackish outline-2 outline-transparent hover:outline-blackish transition-colors">
+      <div className="hidden md:flex absolute top-[90vh] md:gap-2 justify-center items-center">
+        <a
+          href="#projects"
+          className="peer font-krona bg-blackish text-white pr-8 pl-20 -translate-x-12 py-3 text-lg hover:bg-greenish hover:text-blackish outline-2 outline-transparent hover:outline-blackish transition-colors"
+        >
           SCROLL DOWN
         </a>
 
@@ -36,8 +37,7 @@ const TopSection = () => {
         </div>
       </div>
     </div>
-  )
-
-}
+  );
+};
 
 export default TopSection;

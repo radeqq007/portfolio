@@ -26,9 +26,7 @@ const ProjectCard = ({ content, title, badges, imgSrc }: ProjectCardProps) => {
       />
 
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <h3 className="font-josefin text-6xl font-bold leading-none text-greenish">
-          {title}
-        </h3>
+        <h3 className="font-josefin text-6xl font-bold leading-none text-greenish">{title}</h3>
 
         {badges.map(({ text, href }) => (
           <a

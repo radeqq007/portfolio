@@ -10,7 +10,7 @@ const BackgroundTexture = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       setOffsetY(Math.random() * 100);
-      setRotation(Math.random() * 40 - 20)
+      setRotation(Math.random() * 40 - 20);
     }, CHANGE_INTERVAL);
 
     return () => clearInterval(interval);
