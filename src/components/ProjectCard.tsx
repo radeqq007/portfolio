@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { useCursorDrift } from "../hooks/useCursorDrift";
+import { useCursorDrift } from "@/hooks/useCursorDrift";
 
 export interface ProjectBadge {
   text: string;
