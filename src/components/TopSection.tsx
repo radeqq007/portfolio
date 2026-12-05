@@ -20,7 +20,7 @@ const TopSection = () => {
           SCROLL DOWN
         </a>
 
-        <div className="relative h-12 w-12 overflow-hidden pointer-events-none peer-hover:[&>img:first-child]:translate-y-0 peer-hover:[&>img:last-child]:translate-y-7/6">
+        <div className="relative h-12 w-12 overflow-hidden pointer-events-none peer-hover:[&>img:first-child]:translate-y-0 peer-hover:[&>img:last-child]:translate-y-7/6 -translate-x-12 ">
           <img
             src={ArrowDown}
             alt=""
