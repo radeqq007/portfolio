@@ -1,3 +1,6 @@
+import { useRef } from "react";
+import { useCursorDrift } from "../hooks/useCursorDrift";
+
 export interface ProjectBadge {
   text: string;
   href: string;
@@ -11,8 +14,10 @@ export interface ProjectCardProps {
 }
 
 const ProjectCard = ({ content, title, badges, imgSrc }: ProjectCardProps) => {
+  const ref = useRef(null);
+  useCursorDrift(ref, { maxMove: 2, maxTilt: 0.2 });
   return (
-    <article data-project-card className="w-[min(85vw,44rem)] shrink-0">
+    <article ref={ref} data-project-card className="w-[min(85vw,44rem)] shrink-0">
       <img
         src={imgSrc}
         alt={`${title} preview`}
