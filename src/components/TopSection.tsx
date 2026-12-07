@@ -6,7 +6,7 @@ import { useRef } from "react";
 
 const TopSection = () => {
   const ref = useRef<HTMLDivElement>(null);
-  useCursorDrift(ref, {});
+  useCursorDrift(ref, { maxMove: 8 });
 
   return (
     <div ref={ref} className="flex md:flex-col justify-center h-screen" id="about">
