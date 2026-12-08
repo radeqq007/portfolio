@@ -7,6 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Lenis from "lenis";
 import SkillsSection from "./components/SkillsSection";
+import Preloader from "./components/Preloader";
+import { useState } from "react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -26,8 +28,11 @@ function App() {
     gsap.ticker.lagSmoothing(0);
   });
 
+  const [loading, setLoading] = useState(true);
+
   return (
     <>
+      {loading && <Preloader onComplete={() => setLoading(false)} />}
       <Navbar />
       <TopSection />
       <ProjectsSection />
