@@ -41,9 +41,9 @@ function App() {
   const onPreloaderComplete = () => {
     try {
       sessionStorage.setItem(PRELOADER_KEY, "true");
-    } catch { }
+    } catch {}
     setLoading(false);
-  }
+  };
 
   return (
     <>

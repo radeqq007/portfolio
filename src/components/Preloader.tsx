@@ -69,16 +69,12 @@ const Preloader = ({ onComplete }: Props) => {
         .fromTo(
           draw,
           { strokeDashoffset: len },
-          { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" }
+          { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" },
         )
         .addLabel("zoom", "+=0.2")
         .to(draw, { opacity: 0, duration: 0.5, ease: "none" }, "zoom")
         .to(hole, { opacity: 1, duration: 0.5, ease: "none" }, "zoom")
-        .to(
-          zoom,
-          { p: 1, duration: 1, ease: "power2.in", onUpdate: render },
-          "zoom"
-        );
+        .to(zoom, { p: 1, duration: 1, ease: "power2.in", onUpdate: render }, "zoom");
     });
 
     return () => ctx.revert();
