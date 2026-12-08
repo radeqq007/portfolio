@@ -12,6 +12,8 @@ import { useState } from "react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+const PRELOADER_KEY = "hasSeenPreloader";
+
 function App() {
   useGSAP(() => {
     const lenis = new Lenis({
@@ -28,11 +30,24 @@ function App() {
     gsap.ticker.lagSmoothing(0);
   });
 
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => {
+    try {
+      return sessionStorage.getItem(PRELOADER_KEY) !== "true";
+    } catch {
+      return true;
+    }
+  });
+
+  const onPreloaderComplete = () => {
+    try {
+      sessionStorage.setItem(PRELOADER_KEY, "true");
+    } catch { }
+    setLoading(false);
+  }
 
   return (
     <>
-      {loading && <Preloader onComplete={() => setLoading(false)} />}
+      {loading && <Preloader onComplete={onPreloaderComplete} />}
       <Navbar />
       <TopSection />
       <ProjectsSection />
