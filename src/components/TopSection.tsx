@@ -1,6 +1,6 @@
 import { useCursorDrift } from "@/hooks/useCursorDrift";
-import About from "./About";
-import VerticalName from "./VerticalName";
+import About from "@/components/About";
+import VerticalName from "@/components/VerticalName";
 import ArrowDown from "@/assets/arrow-down.svg";
 import { useRef } from "react";
 

@@ -1,5 +1,5 @@
-import ProjectsHeader from "./ProjectsHeader";
-import ProjectsList from "./ProjectsList";
+import ProjectsHeader from "@/components/ProjectsHeader";
+import ProjectsList from "@/components/ProjectsList";
 
 const ProjectsSection = () => {
   return (

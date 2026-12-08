@@ -1,13 +1,13 @@
-import BackgroundTexture from "./components/BackgroundTexture";
-import Navbar from "./components/Navbar";
-import ProjectsSection from "./components/ProjectsSection";
-import TopSection from "./components/TopSection";
+import BackgroundTexture from "@/components/BackgroundTexture";
+import Navbar from "@/components/Navbar";
+import ProjectsSection from "@/components/ProjectsSection";
+import TopSection from "@/components/TopSection";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Lenis from "lenis";
-import SkillsSection from "./components/SkillsSection";
-import Preloader from "./components/Preloader";
+import SkillsSection from "@/components/SkillsSection";
+import Preloader from "@/components/Preloader";
 import { useState } from "react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);

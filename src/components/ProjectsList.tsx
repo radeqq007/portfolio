@@ -2,8 +2,8 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import ProjectCard from "./ProjectCard";
-import { projects } from "../data/projects";
+import ProjectCard from "@/components/ProjectCard";
+import { projects } from "@/data/projects";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 

@@ -1,5 +1,5 @@
-import { skills } from "../data/skills";
-import SkillsCard from "./SkillsCard";
+import { skills } from "@/data/skills";
+import SkillsCard from "@/components/SkillsCard";
 
 const SkillsSection = () => {
   return (
