@@ -30,9 +30,9 @@ const DiscordStatus = () => {
           </div>
 
           <SpotifyProgress
-            trackId={data?.spotify?.track_id}
-            start={data?.spotify?.timestamps.start}
-            end={data?.spotify?.timestamps.end}
+            trackId={data?.spotify?.track_id!}
+            start={data?.spotify?.timestamps.start!}
+            end={data?.spotify?.timestamps.end!}
           />
         </div>
       )}
