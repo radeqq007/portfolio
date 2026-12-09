@@ -8,18 +8,21 @@ import { useGSAP } from "@gsap/react";
 import Lenis from "lenis";
 import SkillsSection from "@/components/SkillsSection";
 import Preloader from "@/components/Preloader";
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const PRELOADER_KEY = "hasSeenPreloader";
 
 function App() {
+  const lenisRef = useRef<Lenis>(null);
+
   useGSAP(() => {
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     });
+    lenisRef.current = lenis;
 
     lenis.on("scroll", ScrollTrigger.update);
 
@@ -48,7 +51,7 @@ function App() {
   return (
     <>
       {loading && <Preloader onComplete={onPreloaderComplete} />}
-      <Navbar />
+      <Navbar lenis={lenisRef} />
       <TopSection />
       <ProjectsSection />
       <SkillsSection />

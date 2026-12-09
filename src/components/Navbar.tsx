@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
+import type { RefObject } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import xLogo from "@/assets/x.svg";
 import githubLogo from "@/assets/github.svg";
 import instagramLogo from "@/assets/instagram.svg";
+import Lenis from "lenis";
 
 const links = [
   { label: "About", href: "#about" },
@@ -12,7 +14,11 @@ const links = [
   { label: "Contact", href: "#contact" },
 ];
 
-const Navbar = () => {
+interface Props {
+  lenis: RefObject<Lenis | null>;
+}
+
+const Navbar = ({ lenis }: Props) => {
   const [open, setOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
@@ -145,7 +151,15 @@ const Navbar = () => {
       {/* Desktop */}
       <span className="hidden md:flex justify-center items-center gap-6 font-josefin text-2xl font-bold">
         {links.map(({ label, href }) => (
-          <a key={href} href={href}>
+          <a
+            key={label}
+            className="cursor-pointer"
+            href={href}
+            onClick={(e) => {
+              e.preventDefault();
+              lenis.current?.scrollTo(href);
+            }}
+          >
             {label}
           </a>
         ))}
@@ -176,7 +190,11 @@ const Navbar = () => {
             <li key={href} data-row className="relative min-h-0 flex-1 bg-blackish">
               <a
                 href={href}
-                onClick={() => setOpen(false)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setOpen(false);
+                  lenis.current?.scrollTo(href);
+                }}
                 className="group flex h-full items-center gap-5 px-8 outline-none transition-colors active:bg-greenish focus-visible:bg-greenish"
               >
                 <span
