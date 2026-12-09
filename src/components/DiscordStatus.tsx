@@ -1,5 +1,6 @@
 import { useDiscordStatus } from "@/hooks/useDiscordStatus";
-import MarqueeText from "./MarqueeText";
+import SpotifyProgress from "@/components/SpotifyProgress"
+import MarqueeText from "@/components/MarqueeText";
 
 const DiscordStatus = () => {
   const { isLoading, data, error } = useDiscordStatus("695965239556177980");
@@ -25,7 +26,14 @@ const DiscordStatus = () => {
               {data?.spotify?.artist ?? ""}
             </MarqueeText>
           </div>
+
         </div>
+
+        <SpotifyProgress
+          trackId={data?.spotify?.track_id}
+          start={data?.spotify?.timestamps.start}
+          end={data?.spotify?.timestamps.end}
+        />
       </div>
     )}
     </div>
