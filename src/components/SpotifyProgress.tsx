@@ -8,12 +8,11 @@ interface SpotifyProgressProps {
   bars?: number;
 }
 
-const MIN_HEIGHT = 0.20;
+const MIN_HEIGHT = 0.2;
 const DEFAULT_BARS = 30;
 const TICK_MS = 250;
 
-const clamp = (value: number, min: number, max: number) =>
-  Math.min(Math.max(value, min), max);
+const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 
 const formatTime = (ms: number) => {
   const totalSeconds = Math.floor(ms / 1000);
@@ -65,12 +64,7 @@ const useNow = (intervalMs: number) => {
   return now;
 };
 
-const SpotifyProgress = ({
-  trackId,
-  start,
-  end,
-  bars = DEFAULT_BARS,
-}: SpotifyProgressProps) => {
+const SpotifyProgress = ({ trackId, start, end, bars = DEFAULT_BARS }: SpotifyProgressProps) => {
   const now = useNow(TICK_MS);
   const wave = useMemo(() => buildWave(hashString(trackId), bars), [trackId, bars]);
 
