@@ -2,11 +2,11 @@ import DiscordStatus from "@/components/DiscordStatus";
 
 const About = () => {
   return (
-    <div className="md:ml-14 flex flex-col md:flex-row gap-10 pt-13 md:pt-0 mx-10 md:mx-0">
-      <div className="flex flex-col w-60 shrink-0">
+    <div className="md:ml-14 flex flex-col md:flex-row items-center md:items-start gap-10 pt-13 md:pt-0 mx-10 md:mx-0">
+      <div className="flex flex-col w-full md:w-60 shrink-0">
         <img
           src="https://avatars.githubusercontent.com/radeqq007"
-          className="h-60 shadow-brutalist"
+          className="h-80 w-80 md:w-60 md:h-60 m-auto shadow-brutalist object-cover aspect-square"
         />
         <DiscordStatus />
       </div>
