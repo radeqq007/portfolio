@@ -1,4 +1,3 @@
-// components/MarqueeText.tsx
 import { useEffect, useRef, useState } from "react";
 
 type Props = {
