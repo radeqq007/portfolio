@@ -39,7 +39,7 @@ const MarqueeText = ({ children, className = "", speed = 30 }: Props) => {
           {children}
         </span>
         {overflowing && (
-          <span className={`${className} pl-12`} aria-hidden>
+          <span className={className} aria-hidden>
             {children}
           </span>
         )}
