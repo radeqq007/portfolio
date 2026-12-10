@@ -8,7 +8,7 @@ interface Props {
 
 const SpotifyStatus = ({ data }: Props) => {
   return (
-    <div>
+    <div className="bg-greenish outline-blackish outline px-2 pb-4 shadow-brutalist">
       <p className="mt-5 text-dim-black italic font-josefin text-md">Listening to...</p>
 
       <div className="flex">
