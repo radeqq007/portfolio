@@ -9,7 +9,7 @@ const TopSection = () => {
   useCursorDrift(ref, { maxMove: 8, maxTilt: 0.5 });
 
   return (
-    <div ref={ref} className="flex md:flex-col justify-center h-screen overflow-hidden" id="about">
+    <div ref={ref} className="flex md:flex-col justify-center h-screen" id="about">
       <VerticalName />
       <About />
 
