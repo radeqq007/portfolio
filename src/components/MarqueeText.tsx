@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { cn } from "@/utils";
 
 type Props = {
   children: string;
@@ -35,14 +36,14 @@ const MarqueeText = ({ children, className = "", speed = 30 }: Props) => {
       className="w-full min-w-0 overflow-hidden whitespace-nowrap [contain:inline-size]"
     >
       <div
-        className={`inline-flex ${overflowing ? "animate-marquee" : ""}`}
+        className={cn("inline-flex", overflowing && "animate-marquee")}
         style={overflowing ? { animationDuration: `${duration}s` } : undefined}
       >
-        <span ref={textRef} className={className}>
+        <span ref={textRef} className={cn(className, overflowing && "pr-12")}>
           {children}
         </span>
         {overflowing && (
-          <span className={className} aria-hidden>
+          <span className={cn(className, "pr-12")} aria-hidden>
             {children}
           </span>
         )}
