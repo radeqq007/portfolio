@@ -6,7 +6,11 @@ const DiscordStatus = () => {
 
   if (isLoading || error !== null) return <></>;
 
-  return <div className="ml-2">{data?.listening_to_spotify && <SpotifyStatus data={data} />}</div>;
+  return (
+    <div className="ml-2 min-w-0">
+      {data?.listening_to_spotify && <SpotifyStatus data={data} />}
+    </div>
+  );
 };
 
 export default DiscordStatus;

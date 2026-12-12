@@ -30,7 +30,10 @@ const MarqueeText = ({ children, className = "", speed = 30 }: Props) => {
   }, [children, speed]);
 
   return (
-    <div ref={containerRef} className="overflow-hidden whitespace-nowrap">
+    <div
+      ref={containerRef}
+      className="w-full min-w-0 overflow-hidden whitespace-nowrap [contain:inline-size]"
+    >
       <div
         className={`inline-flex ${overflowing ? "animate-marquee" : ""}`}
         style={overflowing ? { animationDuration: `${duration}s` } : undefined}
