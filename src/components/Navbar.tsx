@@ -148,7 +148,7 @@ const Navbar = ({ lenis }: Props) => {
       </span>
 
       {/* Desktop */}
-      <span className="hidden md:flex justify-center items-center gap-6 font-josefin text-2xl font-bold">
+      <span className="hidden md:flex justify-center items-center gap-6 font-josefin text-3xl font-bold text-dim-black">
         {links.map(({ label, href }) => (
           <a
             key={label}
