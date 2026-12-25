@@ -6,7 +6,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Lenis from "lenis";
-import SkillsSection from "@/components/SkillsSection";
 import Preloader from "@/components/Preloader";
 import { useState, useRef } from "react";
 
@@ -54,7 +53,6 @@ function App() {
       <Navbar lenis={lenisRef} />
       <TopSection />
       <ProjectsSection />
-      <SkillsSection />
       <BackgroundTexture />
     </>
   );

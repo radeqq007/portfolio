@@ -11,9 +11,10 @@ export interface ProjectCardProps {
   title: string;
   badges: ProjectBadge[];
   imgSrc: string;
+  tech: string[];
 }
 
-const ProjectCard = ({ content, title, badges, imgSrc }: ProjectCardProps) => {
+const ProjectCard = ({ content, title, badges, imgSrc, tech }: ProjectCardProps) => {
   const ref = useRef(null);
   useCursorDrift(ref, { maxMove: 2, maxTilt: 0.2 });
   return (
@@ -40,6 +41,7 @@ const ProjectCard = ({ content, title, badges, imgSrc }: ProjectCardProps) => {
           </a>
         ))}
       </div>
+      <span className="font-josefin text-lg text-white/50">{tech.join(" • ")}</span>
 
       <p className="mt-1 max-w-[34rem] font-krona text-md leading-relaxed text-white/90">
         {content}

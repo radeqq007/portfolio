@@ -13,6 +13,7 @@ export const projects: ProjectCardProps[] = [
       { text: "Docs", href: "https://oberry.pages.dev" },
     ],
     imgSrc: oberry,
+    tech: ["TypeScript", "Biome", "Vitest", "Alien Signals", "tsdown"],
   },
   {
     title: "Sunbird",
@@ -20,6 +21,7 @@ export const projects: ProjectCardProps[] = [
       "Sunbird is dynamically-typed, interpreted programming language that focuses on ease of use and simplicity.",
     badges: [{ text: "Source code", href: "https://github.com/radeqq007/sunbird" }],
     imgSrc: sunbird,
+    tech: ["Go"],
   },
   {
     title: "Duvet",
@@ -27,5 +29,6 @@ export const projects: ProjectCardProps[] = [
       "Duvet is a fast, keyboard-driven file explorer that lives entirely in your terminal. If you use Vim, you already know how to navigate it. Browse directories, preview files with syntax highlighting, manage bookmarks, run shell commands, and see git status — all without leaving the terminal.",
     badges: [{ text: "Source code", href: "https://github.com/radeqq007/duvet" }],
     imgSrc: duvet,
+    tech: ["Go", "Bubble Tea", "Lip Gloss"],
   },
 ];
